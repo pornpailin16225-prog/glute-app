@@ -157,6 +157,53 @@ textarea{min-height:90px}
 .wt i{display:block;width:100%;background:#B98A95;border-radius:10px}
 .wt i.ok{background:var(--pink)}
 .wc small{font-size:12px;color:var(--muted)}
+/* ---------- My Body ---------- */
+.bstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
+.bstats div{background:var(--chip);border-radius:14px;padding:10px 8px;text-align:center}
+.bstats small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.bstats b{display:block;font-size:18px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+.bstats em{display:block;font-style:normal;font-size:12px;color:var(--pinkt);font-weight:700;margin-top:1px}
+.bstats em.dn{color:var(--muted)}
+.lchart{width:100%;height:auto;display:block;margin-top:6px}
+.lchart text{font-family:inherit;font-size:11px;fill:var(--muted)}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mgrid label{font-size:13px;color:var(--muted);font-weight:600;display:flex;flex-direction:column;justify-content:space-between}
+.mgrid label small{font-weight:400}
+.mgrid input{margin-top:4px;text-align:center}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.slot{position:relative;aspect-ratio:3/4;border-radius:16px;background:var(--chip);border:1.5px dashed var(--track);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--muted);font-size:13px;font-weight:700;overflow:hidden;cursor:pointer}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot span{position:relative;z-index:1;background:rgba(20,17,20,.7);color:var(--ink);padding:3px 9px;border-radius:10px;font-size:12px}
+.slot.has{border-style:solid;border-color:var(--pink);justify-content:flex-end;padding-bottom:6px}
+.slot input{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:2}
+.cklist .card{display:flex;gap:10px;align-items:center}
+.cklist .th{display:flex;gap:4px;flex:none}
+.cklist .th img,.cklist .th i{width:34px;height:46px;border-radius:8px;object-fit:cover;background:var(--chip);display:block}
+.cklist .t{flex:1;min-width:0}
+.cklist .t b{display:block;font-size:15px}
+.cklist .t span{font-size:13px;color:var(--muted)}
+.hab{display:grid;grid-template-columns:minmax(0,1fr) repeat(7,30px);gap:4px;align-items:center;margin:8px 0}
+.hab .hn{font-size:13px;font-weight:600;line-height:1.2}
+.hab button{width:30px;height:30px;border-radius:9px;border:1.5px solid var(--track);background:transparent;font-size:11px;color:var(--muted);padding:0}
+.hab button.on{background:var(--pink);border-color:var(--pink);color:#1A1A1A;font-weight:800}
+.hab button.today{border-color:var(--pink)}
+.habh{display:grid;grid-template-columns:minmax(0,1fr) repeat(7,30px);gap:4px;font-size:11px;color:var(--muted);text-align:center}
+.cmp{position:relative;width:100%;aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:var(--chip);touch-action:none;user-select:none;-webkit-user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .after{clip-path:inset(0 0 0 50%)}
+.cmp .div{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:var(--pink);pointer-events:none}
+.cmp .div b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:18px;background:var(--pink);color:#1A1A1A;display:grid;place-items:center;font-size:14px}
+.cmp .lb{position:absolute;top:10px;font-size:12px;font-weight:700;background:rgba(20,17,20,.75);padding:4px 9px;border-radius:10px;pointer-events:none}
+.cmp .lb.l{left:10px}.cmp .lb.r{right:10px}
+.cmp .grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,rgba(242,184,197,.35) 1px,transparent 1px),linear-gradient(to bottom,rgba(242,184,197,.35) 1px,transparent 1px);background-size:12.5% 8.333%}
+.cmp .mid{position:absolute;top:0;bottom:0;left:50%;border-left:2px dashed rgba(242,184,197,.9);pointer-events:none}
+.sel{width:100%;height:48px;border:1px solid var(--track);border-radius:14px;background:var(--input);color:var(--ink);font:inherit;font-size:15px;padding:0 10px}
+.pose{position:relative;width:100%;border-radius:18px;overflow:hidden;background:var(--chip);touch-action:manipulation}
+.pose img{display:block;width:100%;height:auto;pointer-events:none}
+.pose svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pstep{font-size:15px;font-weight:700;margin:6px 0 10px;color:var(--pinkt);min-height:42px}
+.hint{font-size:13px;color:var(--muted);line-height:1.45}
+.leanpill{display:inline-block;font-size:12px;font-weight:800;padding:4px 10px;border-radius:10px;background:var(--uptag);color:var(--pinkt)}
 </style>
 </head>
 <body>
@@ -360,7 +407,7 @@ function topbar(title, sub, back){
 }
 const DISC = `<p class="disc">This is my personal routine, not medical advice. I'm not a certified coach. Check with a doctor or physio before starting, especially if you have pain or an injury. Sharp pain means stop. Your logs are saved only on this phone, in this browser.</p>`;
 function navHTML(){
-  const v=(S.view||{}).name||"home", n=nextDay();
+  let v=(S.view||{}).name||"home"; if(v.startsWith("body")) v="progress"; const n=nextDay();
   const tab = (name,icon,label,go) => `<button class="${v===name?"on":""}" data-go='${JSON.stringify(go||{name})}' ${v===name?'aria-current="page"':""}>${icon}${label}</button>`;
   return `<div class="in">${tab("home",IC.home,"Home")}${tab("plan",IC.plan,"Plan")}
     <button class="start" data-go='${JSON.stringify({name:"day",w:n.w,d:n.d})}'><span>${IC.play}</span>Start</button>
@@ -398,6 +445,10 @@ function home(){
     <div class="fresh"><div style="display:flex;gap:6px">${fig("front",{Q:tired("Q")},46,"Front: quads")}${fig("back",{G:tired("G"),H:tired("H")},46,"Back: glutes and hamstrings")}</div>
     <div class="bars">${["G","H","Q"].map(m=>`<div><div class="lrow"><span>${MNAME[m]}</span><span>${fr[m]}%</span></div><div class="bar"><i style="width:${fr[m]}%"></i></div></div>`).join("")}</div></div>
     <p class="small" style="margin:12px 0 0">${msg}</p></div>`;
+  // body check-in reminder
+  { const lc=sorted().slice(-1)[0], days = lc ? Math.floor((new Date().setHours(0,0,0,0)-pdate(lc.date))/864e5) : null;
+    const due = days==null || days>=7;
+    h += `<button class="card tile" data-go='{"name":"body"}'><span class="n">✦</span><span class="t"><b>${due?"Body check-in is due":"My Body"}</b><span>${days==null?"Add your Week 1 measurements and photos":due?`Last one ${days} days ago`:`Next check-in in ${7-days} day${7-days>1?"s":""}`}</span></span><span class="chev">›</span></button>`; }
   // challenges
   const ms = monthStats(), volT = S.unit==="lb"?55000:25000, volNow = S.unit==="lb"?ms.vol*LB:ms.vol;
   const goals = [
@@ -529,6 +580,8 @@ function bestKg(w,d,exId,side){
 }
 function progressView(){
   let h = topbar("My Progress","Your weeks and your strength",'{"name":"home"}');
+  { const lc=sorted().slice(-1)[0];
+    h += `<button class="card tile" data-go='{"name":"body"}'><span class="n">✦</span><span class="t"><b>My Body</b><span>${lc?`Last check-in ${esc(fdate(lc.date))}`:"Weekly measurements, photos, posture"}</span></span><span class="chev">›</span></button>`; }
   // weekly target chart: 3 glute days done (a day counts at 80% of its sets)
   let hit=0, cols="";
   for(let w=1; w<=8; w++){
@@ -573,7 +626,7 @@ function settingsView(){
   h += `<div class="card"><b>Your name</b><p style="font-size:14px;color:var(--muted);margin:4px 0 10px">Shown on your home screen.</p><input class="txt" id="uname" autocomplete="given-name" aria-label="Your name" value="${esc(S.name||"")}" placeholder="Your first name"></div>`;
   h += `<div class="card"><div class="row"><div><b>Weight unit</b><div style="font-size:13px;color:var(--muted)">Switching converts your past logs too</div></div>
     <div class="seg"><button data-unit="kg" class="${S.unit==="kg"?"on":""}">kg</button><button data-unit="lb" class="${S.unit==="lb"?"on":""}">lb</button></div></div></div>`;
-  h += `<div class="card"><b>Back up your logs</b><p style="font-size:14px;color:var(--muted);margin:4px 0 10px">Your logs live only on this phone. Copy this code and save it in your Notes app. Use it to move to a new phone.</p>
+  h += `<div class="card"><b>Back up your logs</b><p style="font-size:14px;color:var(--muted);margin:4px 0 10px">Your logs live only on this phone. Copy this code and save it in your Notes app. It includes your body measurements, but not your photos. Use it to move to a new phone.</p>
     <button class="btn dark" id="copyb">Copy backup code</button>
     <p style="font-size:14px;color:var(--muted);margin:16px 0 6px">Restore: paste a backup code here</p>
     <textarea id="restore" placeholder="Paste backup code…" style="min-height:70px"></textarea>
@@ -582,6 +635,348 @@ function settingsView(){
     <button class="btn warn" id="resetb">Delete all my logs</button></div>`;
   return h + DISC;
 }
+
+/* ---------- My Body: weekly check-ins, photos, posture ---------- */
+// Measurements live in S.body (saved with the rest of the app). Photos live in IndexedDB on this phone only.
+const MEAS = [
+  {k:"glutes", n:"Glutes", h:"widest part of your bum"},
+  {k:"waist",  n:"Waist",  h:"smallest part, above belly button"},
+  {k:"hips",   n:"Hips",   h:"around the hip bones"},
+  {k:"bust",   n:"Upper body", h:"chest, under the arms"},
+  {k:"thighL", n:"Left thigh", h:"widest part"},
+  {k:"thighR", n:"Right thigh", h:"widest part"},
+  {k:"armL",   n:"Left arm", h:"widest part, relaxed"},
+  {k:"armR",   n:"Right arm", h:"widest part, relaxed"}
+];
+const POSES = [{k:"front",n:"Front"},{k:"side",n:"Side"},{k:"back",n:"Back"}];
+const DEF_HABITS = ["Suitcase carry (both sides)","Single-leg work"];
+function B(){
+  S.body = S.body || {};
+  const b = S.body;
+  b.checks = b.checks || []; b.tape = b.tape || "in"; b.hab = b.hab || DEF_HABITS.slice(); b.habLog = b.habLog || {};
+  return b;
+}
+const CM = 2.54;
+const tDisp = v => v==null||v==="" ? "" : (B().tape==="cm" ? +(v*CM).toFixed(1) : +v.toFixed(2));
+const tFrom = s => { const n=parseFloat(String(s).replace(",",".")); if(isNaN(n)) return null; return B().tape==="cm" ? n/CM : n; };
+const tFmt = v => v==null ? "–" : `${tDisp(v)} ${B().tape}`;
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const pdate = s => { const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); };
+const fdate = s => pdate(s).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+const sorted = () => [...B().checks].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+function progStart(){ const c = sorted().find(c=>!c.past); return c ? c.date : null; }
+function weekLabel(c){
+  if(c.past) return "Before the program";
+  const st = progStart(); if(!st) return "";
+  return `Week ${Math.floor((pdate(c.date)-pdate(st))/864e5/7)+1}`;
+}
+const getCheck = id => B().checks.find(c=>c.id===id);
+
+/* photos: IndexedDB */
+let _db;
+function pdb(){
+  if(_db) return _db;
+  _db = new Promise((res,rej)=>{ const r=indexedDB.open("sgsh_photos",1);
+    r.onupgradeneeded=()=>r.result.createObjectStore("p"); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); });
+  return _db;
+}
+async function pPut(key, blob){ const db=await pdb(); return new Promise((res,rej)=>{ const tx=db.transaction("p","readwrite"); tx.objectStore("p").put(blob,key); tx.oncomplete=res; tx.onerror=()=>rej(tx.error); }); }
+async function pGet(key){ const db=await pdb(); return new Promise(res=>{ const r=db.transaction("p").objectStore("p").get(key); r.onsuccess=()=>res(r.result||null); r.onerror=()=>res(null); }); }
+async function pDel(key){ const db=await pdb(); return new Promise(res=>{ const tx=db.transaction("p","readwrite"); tx.objectStore("p").delete(key); tx.oncomplete=res; tx.onerror=res; }); }
+const _urls = {};
+async function pURL(key){ if(_urls[key]) return _urls[key]; const b=await pGet(key); if(!b) return null; return (_urls[key]=URL.createObjectURL(b)); }
+function dropURL(key){ if(_urls[key]){ URL.revokeObjectURL(_urls[key]); delete _urls[key]; } }
+// shrink a phone photo to max 1100 px so hundreds fit on the phone
+function shrink(file){
+  return new Promise((res,rej)=>{
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = ()=>{ const M=1100, s=Math.min(1, M/Math.max(img.naturalWidth,img.naturalHeight));
+      const c=document.createElement("canvas"); c.width=Math.round(img.naturalWidth*s); c.height=Math.round(img.naturalHeight*s);
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(u);
+      c.toBlob(b=>b?res(b):rej(new Error("photo")),"image/jpeg",.82); };
+    img.onerror = ()=>{ URL.revokeObjectURL(u); rej(new Error("photo")); };
+    img.src = u;
+  });
+}
+// fill every <img data-photo="key"> after a render
+function hydrate(){
+  document.querySelectorAll("img[data-photo]").forEach(async el=>{ const u=await pURL(el.dataset.photo); if(u){ el.src=u; el.hidden=false; } else el.remove(); });
+}
+
+/* small line chart: series = [{pts:[{d,v}], c}] */
+function lineChart(series, fmt){
+  const all = series.flatMap(s=>s.pts); if(all.length<1) return "";
+  const W=320,H=150,L=8,R=8,T=16,Bm=24;
+  const ts = all.map(p=>+pdate(p.d)), t0=Math.min(...ts), t1=Math.max(...ts);
+  let v0=Math.min(...all.map(p=>p.v)), v1=Math.max(...all.map(p=>p.v)); const pad=Math.max((v1-v0)*.15,.3); v0-=pad; v1+=pad;
+  const x = d => t1===t0 ? W/2 : L+(+pdate(d)-t0)/(t1-t0)*(W-L-R);
+  const y = v => T+(1-(v-v0)/(v1-v0))*(H-T-Bm);
+  let g = `<svg class="lchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Chart">`;
+  [0,.5,1].forEach(f=>{ const yy=T+f*(H-T-Bm); g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="var(--track)" stroke-width="1"/>`; });
+  series.forEach(s=>{ if(!s.pts.length) return; const p=s.pts.map(q=>`${x(q.d).toFixed(1)},${y(q.v).toFixed(1)}`).join(" ");
+    g+=`<polyline points="${p}" fill="none" stroke="${s.c}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+    s.pts.forEach((q,i)=>{ g+=`<circle cx="${x(q.d).toFixed(1)}" cy="${y(q.v).toFixed(1)}" r="${i===s.pts.length-1?4.5:3}" fill="${s.c}"/>`; });
+    const last=s.pts[s.pts.length-1]; const lx=Math.min(W-R-4,Math.max(L+20,x(last.d)));
+    g+=`<text x="${lx}" y="${Math.max(11,y(last.v)-8)}" text-anchor="end" style="fill:${s.c};font-weight:700">${esc(fmt(last.v))}</text>`; });
+  g += `<text x="${L}" y="${H-6}">${esc(fdate(all.reduce((a,b)=>a.d<b.d?a:b).d))}</text>`;
+  if(t1!==t0) g += `<text x="${W-R}" y="${H-6}" text-anchor="end">${esc(fdate(all.reduce((a,b)=>a.d>b.d?a:b).d))}</text>`;
+  return g + `</svg>`;
+}
+const series = key => sorted().filter(c=> key==="kg" ? c.kg!=null : (c.m||{})[key]!=null).map(c=>({d:c.date, v: key==="kg"?c.kg:c.m[key]}));
+function delta(key){ const s=series(key); if(s.length<2) return null; return {first:s[0].v, last:s[s.length-1].v, d:s[s.length-1].v-s[0].v}; }
+function tiltText(deg){ if(deg==null) return "–"; const a=Math.abs(deg); if(a<0.5) return "Level"; return `${deg>0?"Right":"Left"} higher ${a.toFixed(1)}°`; }
+
+/* screens */
+function bodyView(){
+  const b = B(), list = sorted();
+  let h = topbar("My Body","Weekly check-in · photos · posture",'{"name":"progress"}');
+  h += `<button class="big" data-bnew="1" style="margin-top:4px">＋ New weekly check-in</button>`;
+  if(!list.length){
+    h += `<div class="note" style="margin-top:14px"><b>Start with your Week 1 check-in</b>Add your weight, tape measurements and 3 photos (front, side, back). Do it once a week, same day, same time, same spot. Have old numbers? Add them too and tick "Before the program".</div>`;
+    h += photoTips();
+    return h + bodyDisc();
+  }
+  // summary
+  const dg = delta("glutes"), dw = delta("waist"), dk = delta("kg");
+  const last = list[list.length-1];
+  const cell = (lab, now, d, f, upGood) => `<div><small>${lab}</small><b>${now}</b>${d?`<em class="${(d.d>0)===upGood?"":"dn"}">${d.d>0?"+":""}${f(d.d)}</em>`:`<em class="dn">start</em>`}</div>`;
+  const lastOf = key => { const s=series(key); return s.length?s[s.length-1].v:null; };
+  h += `<div class="box" style="margin-top:14px"><div class="boxh"><b>Since your first check-in</b><span>${list.length} check-in${list.length>1?"s":""}</span></div>
+    <div class="bstats">
+      ${cell("Glutes", tFmt(lastOf("glutes")), dg, v=>`${tDisp(v)} ${b.tape}`, true)}
+      ${cell("Waist", tFmt(lastOf("waist")), dw, v=>`${tDisp(v)} ${b.tape}`, false)}
+      ${cell("Weight", lastOf("kg")!=null?fmtW(lastOf("kg")):"–", dk, v=>fmtW(v), true)}
+    </div>`;
+  const g=lastOf("glutes"), w=lastOf("waist");
+  if(g && w){
+    const ratio = w/g; let lean="";
+    if(dg && dw){ if(dg.d>0 && dw.d<=0.25*(1)) lean = `<span class="leanpill">Lean gain ✓ glutes up, waist steady</span>`;
+      else if(dw.d>0.5 && dw.d>=dg.d) lean = `<span class="leanpill" style="color:var(--muted)">Waist growing faster than glutes</span>`; }
+    h += `<p class="small" style="margin:12px 0 0">Waist-to-glutes ratio: <b style="color:var(--ink)">${ratio.toFixed(2)}</b> (lower = more curve). ${lean}</p>`;
+  }
+  h += `</div>`;
+  // charts
+  const ck = (S.view.m)||"glutes";
+  const opts = [{k:"glutes",n:"Glutes"},{k:"waist",n:"Waist"},{k:"hips",n:"Hips"},{k:"kg",n:"Weight"},{k:"thigh",n:"Thighs"},{k:"arm",n:"Arms"},{k:"bust",n:"Upper body"}];
+  h += `<div class="sec">Trends</div><div class="tabs">${opts.map(o=>`<button class="chip ${o.k===ck?"on":""}" data-bm="${o.k}">${o.n}</button>`).join("")}</div>`;
+  let ser, fmt = v=>`${tDisp(v)}`;
+  if(ck==="kg"){ ser=[{pts:series("kg"),c:"var(--pink)"}]; fmt=v=>`${toDisp(v)}`; }
+  else if(ck==="thigh"||ck==="arm"){ ser=[{pts:series(ck+"L"),c:"var(--pink)"},{pts:series(ck+"R"),c:"#B98A95"}]; }
+  else ser=[{pts:series(ck),c:"var(--pink)"}];
+  const chart = lineChart(ser, fmt);
+  h += `<div class="card">${chart || `<p class="small" style="margin:4px 0">No numbers for this yet.</p>`}
+    ${(ck==="thigh"||ck==="arm")&&chart?`<div class="legend"><span><i></i>Left</span><span><i class="R"></i>Right</span>${sideGap(ck)}</div>`:""}
+    <p class="small" style="margin:6px 0 0">${ck==="kg"?`In ${S.unit}.`:`In ${b.tape}.`} One dot per check-in.</p></div>`;
+  // posture
+  const pz = list.filter(c=>c.post && c.post.back);
+  h += `<div class="sec">Posture (back photo)</div><div class="card">`;
+  if(pz.length){
+    const lp = pz[pz.length-1].post.back;
+    h += `<div class="bstats" style="grid-template-columns:1fr 1fr"><div><small>Shoulders</small><b style="font-size:15px">${tiltText(lp.sh)}</b></div><div><small>Hips</small><b style="font-size:15px">${tiltText(lp.hip)}</b></div></div>`;
+    if(pz.length>1){
+      h += lineChart([{pts:pz.map(c=>({d:c.date,v:Math.abs(c.post.back.sh)})),c:"var(--pink)"},{pts:pz.map(c=>({d:c.date,v:Math.abs(c.post.back.hip)})),c:"#B98A95"}], v=>`${v.toFixed(1)}°`);
+      h += `<div class="legend"><span><i></i>Shoulder tilt</span><span><i class="R"></i>Hip tilt</span><span>Lower = more level</span></div>`;
+    }
+  } else h += `<p class="small" style="margin:0 0 4px">Add a back photo, then tap 4 points (shoulders and hips). The app measures how tilted they are, so you can watch it change.</p>`;
+  const lb = [...list].reverse().find(c=>c.photos&&c.photos.back);
+  if(lb) h += `<button class="btn dark" style="margin-top:10px;width:100%" data-go='${JSON.stringify({name:"bodypose",id:lb.id})}'>Mark posture on ${esc(fdate(lb.date))} back photo</button>`;
+  h += `</div>`;
+  // habits
+  h += habitsCard();
+  // compare
+  const withPh = list.filter(c=>c.photos && Object.values(c.photos).some(Boolean));
+  h += `<div class="sec">Photos</div>`;
+  if(withPh.length>=2) h += `<button class="card tile" data-go='{"name":"bodycmp"}'><span class="n">⇆</span><span class="t"><b>Compare photos</b><span>Before and after, slide to see the change</span></span><span class="chev">›</span></button>`;
+  else h += `<p class="small" style="margin:0 2px 8px">Compare unlocks when 2 check-ins have photos.</p>`;
+  // list
+  h += `<div class="sec">Check-ins</div><div class="cklist">`;
+  [...list].reverse().forEach(c=>{
+    const th = POSES.map(p=>c.photos&&c.photos[p.k]?`<img data-photo="${c.id}|${p.k}" alt="${p.n}" hidden>`:`<i></i>`).join("");
+    const bits = [c.kg!=null?fmtW(c.kg):null, c.m&&c.m.glutes!=null?`glutes ${tDisp(c.m.glutes)}`:null, c.m&&c.m.waist!=null?`waist ${tDisp(c.m.waist)}`:null].filter(Boolean).join(" · ");
+    h += `<button class="card" data-go='${JSON.stringify({name:"bodycheck",id:c.id})}'><span class="th">${th}</span><span class="t"><b>${esc(weekLabel(c))} · ${esc(fdate(c.date))}</b><span>${esc(bits||"No numbers yet")}</span></span><span class="chev">›</span></button>`;
+  });
+  h += `</div>`;
+  h += `<div class="card"><div class="row"><div><b>Tape unit</b><div style="font-size:13px;color:var(--muted)">For body measurements</div></div>
+    <div class="seg"><button data-tape="in" class="${b.tape==="in"?"on":""}">in</button><button data-tape="cm" class="${b.tape==="cm"?"on":""}">cm</button></div></div></div>`;
+  return h + bodyDisc();
+}
+function sideGap(kind){
+  const l=series(kind+"L"), r=series(kind+"R"); if(!l.length||!r.length) return "";
+  const a=l[l.length-1].v, c=r[r.length-1].v, gap=Math.abs(a-c);
+  return `<span>${gap<0.1?"Even both sides":`${a<c?"Left":"Right"} is smaller by ${tDisp(gap)} ${B().tape}`}</span>`;
+}
+function habitsCard(){
+  const b=B(), now=new Date(); now.setHours(0,0,0,0);
+  const mon=new Date(now); mon.setDate(now.getDate()-((now.getDay()+6)%7));
+  const days=[...Array(7)].map((_,i)=>{ const d=new Date(mon); d.setDate(mon.getDate()+i); return d; });
+  let h = `<div class="sec">Posture habits · this week</div><div class="card">
+    <div class="habh"><span></span>${["M","T","W","T","F","S","S"].map(x=>`<span>${x}</span>`).join("")}</div>`;
+  b.hab.forEach((n,hi)=>{
+    h += `<div class="hab"><span class="hn">${esc(n)}</span>${days.map(d=>{ const k=iso(d), on=(b.habLog[k]||[]).includes(hi);
+      return `<button class="${on?"on":""} ${k===iso(now)?"today":""}" data-hab="${hi}|${k}" aria-pressed="${on}" aria-label="${esc(n)} ${d.toLocaleDateString("en-GB",{weekday:"long"})}">${on?"✓":d.getDate()}</button>`; }).join("")}</div>`;
+  });
+  const cnt = days.reduce((s,d)=>s+((b.habLog[iso(d)]||[]).length),0);
+  h += `<p class="small" style="margin:8px 0 0">${cnt} ticks this week. Tap a day when you did it.</p>
+    <details class="routine" style="margin-bottom:0"><summary>Edit habits</summary><div style="padding:0 14px 14px">
+      ${b.hab.map((n,i)=>`<input class="txt" style="margin-bottom:8px" data-habname="${i}" value="${esc(n)}" aria-label="Habit ${i+1}">`).join("")}
+      <input class="txt" data-habname="${b.hab.length}" value="" placeholder="Add another habit…" aria-label="New habit">
+      <p class="hint" style="margin:6px 0 0">Clear a box to remove that habit.</p></div></details></div>`;
+  return h;
+}
+function photoTips(){
+  return `<details class="routine"><summary>How to take photos you can compare</summary><ul>
+    <li>Same spot, same light, same time of day (morning, before eating).</li>
+    <li>Phone at hip height, straight (not tilted), 2 to 3 metres away. A timer or a tripod helps.</li>
+    <li>Stand relaxed, feet hip-width, arms by your sides. Don't flex or suck in.</li>
+    <li>Same underwear every time. Hair up so your neck and shoulders show.</li>
+    <li>Front, side and back. Use the same side every week.</li></ul></details>`;
+}
+const bodyDisc = () => `<p class="disc">Posture lines are a rough guide from a photo, not a diagnosis. Phone angle and how you stand change the number, so compare trends, not one photo. For back pain or a curve that worries you, see a doctor or physio. Photos stay only on this phone and are not in the backup code.</p>`;
+
+function bodyCheckView(id){
+  const b=B(); let c = getCheck(id);
+  if(!c) return bodyView();
+  const m = c.m||{};
+  let h = topbar(weekLabel(c)||"Check-in", fdate(c.date), '{"name":"body"}');
+  h += `<div class="card"><div class="mgrid">
+    <label>Date<input class="txt" type="date" data-cf="date" value="${c.date}" max="${iso(new Date())}"></label>
+    <label>Weight <small>(${S.unit})</small><input class="txt" inputmode="decimal" data-cf="kg" value="${c.kg!=null?toDisp(c.kg):""}" placeholder="–"></label></div>
+    <label class="row" style="justify-content:flex-start;gap:10px;margin-top:12px;font-size:14px"><input type="checkbox" data-cf="past" ${c.past?"checked":""} style="width:22px;height:22px;accent-color:var(--pink)">Before the program (old numbers)</label></div>`;
+  h += `<div class="sec">Tape measurements (${b.tape})</div><div class="card"><div class="mgrid">
+    ${MEAS.map(x=>`<label>${x.n} <small>· ${x.h}</small><input class="txt" inputmode="decimal" data-cm="${x.k}" value="${m[x.k]!=null?tDisp(m[x.k]):""}" placeholder="–"></label>`).join("")}
+    </div><p class="hint" style="margin:10px 0 0">Tape snug, not tight. Measure relaxed, standing, before eating.</p></div>`;
+  h += `<div class="sec">Photos</div><div class="slots">${POSES.map(p=>{ const has=c.photos&&c.photos[p.k];
+    return `<label class="slot ${has?"has":""}">${has?`<img data-photo="${c.id}|${p.k}" alt="${p.n} photo" hidden>`:"＋"}<span>${p.n}</span><input type="file" accept="image/*" data-slot="${p.k}" aria-label="Add ${p.n} photo"></label>`; }).join("")}</div>
+    <label class="chip" style="width:100%;justify-content:center;margin-top:10px;position:relative">Add all 3 at once (front, side, back)<input type="file" accept="image/*" multiple data-slot="*" style="position:absolute;inset:0;opacity:0"></label>
+    <p class="hint" style="margin:8px 2px 0">Picked together, they fill front, side, back in that order. Tap a photo to replace it.</p>`;
+  if(c.photos && c.photos.back) h += `<button class="btn dark" style="margin-top:12px;width:100%" data-go='${JSON.stringify({name:"bodypose",id:c.id})}'>${c.post&&c.post.back?"Redo":"Mark"} posture lines on back photo</button>`;
+  h += photoTips();
+  h += `<div class="sec">Notes</div><textarea data-cf="note" placeholder="Sleep, period week, how you feel, pain…">${esc(c.note||"")}</textarea>`;
+  h += `<button class="big" data-go='{"name":"body"}'>Save check-in</button>`;
+  h += `<div class="card" style="margin-top:18px"><button class="btn warn" data-bdel="${c.id}">Delete this check-in</button></div>`;
+  return h + bodyDisc();
+}
+
+function bodyCmpView(){
+  const v=S.view, list=sorted();
+  const pose = v.p || "back";
+  const has = list.filter(c=>c.photos&&c.photos[pose]);
+  let h = topbar("Compare photos","Drag the line left and right",'{"name":"body"}');
+  h += `<div class="tabs">${POSES.map(p=>`<button class="chip ${p.k===pose?"on":""}" data-cmp='${JSON.stringify({p:p.k})}'>${p.n}</button>`).join("")}</div>`;
+  if(has.length<2){ return h + `<div class="note">You need 2 check-ins with a ${pose} photo to compare.</div>` + bodyDisc(); }
+  const a = getCheck(v.a)&&getCheck(v.a).photos&&getCheck(v.a).photos[pose] ? v.a : has[0].id;
+  const z = getCheck(v.b)&&getCheck(v.b).photos&&getCheck(v.b).photos[pose] ? v.b : has[has.length-1].id;
+  const ca=getCheck(a), cz=getCheck(z);
+  const opt = sel => has.map(c=>`<option value="${c.id}" ${c.id===sel?"selected":""}>${esc(weekLabel(c))} · ${esc(fdate(c.date))}</option>`).join("");
+  h += `<div class="mgrid" style="margin:6px 0 12px"><label>Before<select class="sel" data-cmpsel="a">${opt(a)}</select></label><label>After<select class="sel" data-cmpsel="b">${opt(z)}</select></label></div>`;
+  h += `<div class="cmp" id="cmp"><img data-photo="${a}|${pose}" alt="Before" hidden><img class="after" data-photo="${z}|${pose}" alt="After" hidden>
+    ${v.grid?`<div class="grid"></div><div class="mid"></div>`:""}
+    <span class="lb l">${esc(weekLabel(ca))}</span><span class="lb r">${esc(weekLabel(cz))}</span><div class="div"><b>⇆</b></div></div>`;
+  h += `<div class="row" style="margin-top:10px"><button class="chip ${v.grid?"on":""}" data-cmp='${JSON.stringify({grid:!v.grid})}'>Grid + centre line</button>`;
+  const dg = (ca.m&&cz.m&&ca.m.glutes!=null&&cz.m.glutes!=null) ? cz.m.glutes-ca.m.glutes : null;
+  h += `<span class="small">${dg!=null?`Glutes ${dg>=0?"+":""}${tDisp(dg)} ${B().tape}`:""}</span></div>`;
+  h += `<p class="hint">The grid helps you see if shoulders, waist and hips sit level. Photos only line up well if you stood in the same spot.</p>`;
+  return h + bodyDisc();
+}
+
+const PSTEPS = ["Tap your LEFT shoulder (top of the shoulder, left side of the photo)","Tap your RIGHT shoulder","Tap your LEFT hip (top of the hip bone)","Tap your RIGHT hip","Done. Check the lines, then save."];
+let poseTmp = null;
+function bodyPoseView(id){
+  const c=getCheck(id); if(!c||!c.photos||!c.photos.back) return bodyView();
+  if(!poseTmp || poseTmp.id!==id) poseTmp = {id, pts:[]};
+  const n = poseTmp.pts.length;
+  let h = topbar("Posture lines", `${weekLabel(c)} · back photo`, JSON.stringify({name:"bodycheck",id}));
+  h += `<p class="pstep">${n<4?`${n+1} of 4 · `:""}${PSTEPS[n]}</p>`;
+  h += `<div class="pose" id="pose"><img data-photo="${id}|back" alt="Back photo" hidden><svg viewBox="0 0 1000 1000" preserveAspectRatio="none" id="posesvg"></svg></div>`;
+  const r = n===4 ? tilts(poseTmp.pts) : null;
+  if(r) h += `<div class="bstats" style="grid-template-columns:1fr 1fr;margin-top:12px"><div><small>Shoulders</small><b style="font-size:15px">${tiltText(r.sh)}</b></div><div><small>Hips</small><b style="font-size:15px">${tiltText(r.hip)}</b></div></div>`;
+  h += `<div class="row" style="margin-top:12px"><button class="btn" data-pose="undo" ${n?"":"disabled"}>Undo</button>${n===4?`<button class="btn dark" data-pose="save">Save</button>`:""}</div>`;
+  h += `<p class="hint">Back photo: your left side is on the left of the photo. Zoom isn't needed. Tap as close as you can, a small miss changes the angle only a little.</p>`;
+  return h + bodyDisc();
+}
+// points are in natural image pixels; + angle = right side higher
+function tilts(p){
+  const ang = (L,R) => { const dx=Math.abs(R[0]-L[0])||1, dy=L[1]-R[1]; return Math.atan(dy/dx)*180/Math.PI; };
+  return {sh:+ang(p[0],p[1]).toFixed(2), hip:+ang(p[2],p[3]).toFixed(2)};
+}
+function drawPose(){
+  const img=document.querySelector("#pose img"), svg=document.getElementById("posesvg"); if(!img||!svg||!poseTmp) return;
+  const W=img.naturalWidth, H=img.naturalHeight; if(!W) return;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const p=poseTmp.pts, r=Math.max(W,H)/90, sw=Math.max(W,H)/300;
+  let s=""; [[0,1],[2,3]].forEach(([i,j])=>{ if(p[i]&&p[j]){
+    s+=`<line x1="${p[i][0]}" y1="${p[i][1]}" x2="${p[j][0]}" y2="${p[j][1]}" stroke="#E8A9B6" stroke-width="${sw*1.6}"/>`;
+    const y=Math.min(p[i][1],p[j][1]); s+=`<line x1="${p[i][0]}" y1="${y}" x2="${p[j][0]}" y2="${y}" stroke="#fff" stroke-opacity=".6" stroke-dasharray="${sw*4}" stroke-width="${sw}"/>`; } });
+  p.forEach((q,i)=>{ s+=`<circle cx="${q[0]}" cy="${q[1]}" r="${r}" fill="#E8A9B6" stroke="#1A1A1A" stroke-width="${sw}"/><text x="${q[0]}" y="${q[1]+r*.45}" text-anchor="middle" font-size="${r*1.2}" font-weight="800" fill="#1A1A1A">${["L","R","L","R"][i]}</text>`; });
+  svg.innerHTML = s;
+}
+
+/* body events */
+function newCheck(){
+  const b=B(), today=iso(new Date());
+  const c = {id:"c"+Date.now().toString(36), date:today, m:{}, photos:{}};
+  b.checks.push(c); save(); go({name:"bodycheck", id:c.id});
+}
+async function addPhotos(c, slot, files){
+  const keys = slot==="*" ? POSES.map(p=>p.k) : [slot];
+  const list = [...files].slice(0, keys.length);
+  if(!list.length) return;
+  toast("Saving photo…");
+  try{
+    for(let i=0;i<list.length;i++){ const k=keys[i], blob=await shrink(list[i]); await pPut(`${c.id}|${k}`, blob); dropURL(`${c.id}|${k}`);
+      c.photos=c.photos||{}; c.photos[k]=true; if(k==="back" && c.post) delete c.post.back; }
+    save(); const y=window.scrollY; render(); window.scrollTo(0,y); toast(list.length>1?`${list.length} photos saved ✓`:"Photo saved ✓");
+  }catch(e){ toast("Couldn't read that photo. Try a screenshot or JPG."); }
+}
+document.addEventListener("click", ev=>{
+  const t=ev.target;
+  if(t.closest("[data-bnew]")){ newCheck(); return; }
+  const bm=t.closest("[data-bm]"); if(bm){ S.view={...S.view,m:bm.dataset.bm}; save(); const y=window.scrollY; render(); window.scrollTo(0,y); return; }
+  const tp=t.closest("[data-tape]"); if(tp){ B().tape=tp.dataset.tape; save(); const y=window.scrollY; render(); window.scrollTo(0,y); return; }
+  const hb=t.closest("[data-hab]"); if(hb){ const [hi,k]=hb.dataset.hab.split("|"); const L=B().habLog[k]=B().habLog[k]||[]; const i=+hi, at=L.indexOf(i);
+    if(at>=0) L.splice(at,1); else L.push(i); if(!L.length) delete B().habLog[k]; save(); const y=window.scrollY; render(); window.scrollTo(0,y); return; }
+  const cm=t.closest("[data-cmp]"); if(cm){ S.view={...S.view,...JSON.parse(cm.dataset.cmp)}; save(); render(); return; }
+  const bd=t.closest("[data-bdel]"); if(bd){
+    if(!bd.dataset.sure){ bd.dataset.sure="1"; bd.textContent="Tap again to delete it and its photos"; return; }
+    const id=bd.dataset.bdel; POSES.forEach(p=>{ pDel(`${id}|${p.k}`); dropURL(`${id}|${p.k}`); });
+    S.body.checks=S.body.checks.filter(c=>c.id!==id); save(); go({name:"body"}); toast("Check-in deleted"); return; }
+  const ps=t.closest("[data-pose]"); if(ps){
+    if(ps.dataset.pose==="undo"){ poseTmp.pts.pop(); render(); }
+    else { const c=getCheck(poseTmp.id); c.post=c.post||{}; c.post.back={...tilts(poseTmp.pts), pts:poseTmp.pts}; save(); poseTmp=null; go({name:"body"}); toast("Posture saved ✓"); }
+    return; }
+  const pz=t.closest("#pose"); if(pz && poseTmp && poseTmp.pts.length<4){
+    const img=pz.querySelector("img"); if(!img||!img.naturalWidth) return; const r=img.getBoundingClientRect();
+    poseTmp.pts.push([Math.round((ev.clientX-r.left)/r.width*img.naturalWidth), Math.round((ev.clientY-r.top)/r.height*img.naturalHeight)]);
+    render(); return; }
+});
+document.addEventListener("change", ev=>{
+  const t=ev.target, v=S.view;
+  if(t.dataset.slot && v.name==="bodycheck"){ const c=getCheck(v.id); if(c) addPhotos(c, t.dataset.slot, t.files); return; }
+  if(t.dataset.cmpsel){ S.view={...v,[t.dataset.cmpsel]:t.value}; save(); render(); return; }
+  if(t.dataset.cf==="date" && t.value){ const c=getCheck(v.id); if(c){ c.date=t.value; save(); render(); } return; }
+  if(t.dataset.cf==="past"){ const c=getCheck(v.id); if(c){ c.past=t.checked; save(); render(); } return; }
+  if(t.dataset.habname!=null){ const b=B(), i=+t.dataset.habname, val=t.value.trim().slice(0,40);
+    if(i>=b.hab.length){ if(val) b.hab.push(val); }
+    else if(val) b.hab[i]=val;
+    else { b.hab.splice(i,1); Object.keys(b.habLog).forEach(k=>{ b.habLog[k]=b.habLog[k].filter(x=>x!==i).map(x=>x>i?x-1:x); if(!b.habLog[k].length) delete b.habLog[k]; }); }
+    save(); const y=window.scrollY; render(); window.scrollTo(0,y); return; }
+});
+document.addEventListener("input", ev=>{
+  const t=ev.target, v=S.view; if(v.name!=="bodycheck") return; const c=getCheck(v.id); if(!c) return;
+  if(t.dataset.cm){ c.m=c.m||{}; const n=tFrom(t.value); if(n==null) delete c.m[t.dataset.cm]; else c.m[t.dataset.cm]=n; save(); return; }
+  if(t.dataset.cf==="kg"){ const n=fromDisp(t.value); if(n==null) delete c.kg; else c.kg=n; save(); return; }
+  if(t.dataset.cf==="note"){ c.note=t.value; save(); return; }
+});
+// compare slider drag
+document.addEventListener("pointerdown", ev=>{
+  const box=ev.target.closest("#cmp"); if(!box) return;
+  const mv = e=>{ const r=box.getBoundingClientRect(); const f=Math.min(100,Math.max(0,(e.clientX-r.left)/r.width*100));
+    box.querySelector(".after").style.clipPath=`inset(0 0 0 ${f}%)`; box.querySelector(".div").style.left=f+"%"; };
+  mv(ev); try{ box.setPointerCapture(ev.pointerId); }catch(e){}
+  const up=()=>{ box.removeEventListener("pointermove",mv); box.removeEventListener("pointerup",up); box.removeEventListener("pointercancel",up); };
+  box.addEventListener("pointermove",mv); box.addEventListener("pointerup",up); box.addEventListener("pointercancel",up);
+});
+
 function render(){
   const v = S.view||{name:"home"}; let h;
   if(v.name==="week" && v.w<=WEEKS_READY) h = weekView(v.w);
@@ -590,9 +985,15 @@ function render(){
   else if(v.name==="exercises") h = exercisesView();
   else if(v.name==="progress") h = progressView();
   else if(v.name==="settings") h = settingsView();
+  else if(v.name==="body") h = bodyView();
+  else if(v.name==="bodycheck") h = bodyCheckView(v.id);
+  else if(v.name==="bodycmp") h = bodyCmpView();
+  else if(v.name==="bodypose") h = bodyPoseView(v.id);
   else h = home();
   $("#app").innerHTML = h;
   $("#nav").innerHTML = navHTML();
+  hydrate();
+  const pi=document.querySelector("#pose img"); if(pi){ pi.addEventListener("load", drawPose); if(pi.complete) drawPose(); }
 }
 
 /* ---------- events ---------- */
@@ -616,7 +1017,7 @@ document.addEventListener("click", ev=>{
   }
   const u = ev.target.closest("[data-unit]"); if(u){ S.unit=u.dataset.unit; save(); render(); toast(`Showing ${S.unit}`); return; }
   if(ev.target.id==="copyb"){
-    const code = btoa(unescape(encodeURIComponent(JSON.stringify({logs:S.logs,notes:S.notes,unit:S.unit}))));
+    const code = btoa(unescape(encodeURIComponent(JSON.stringify({logs:S.logs,notes:S.notes,unit:S.unit,body:S.body}))));
     const done = ()=>toast("Backup code copied ✓");
     if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done).catch(()=>fallbackCopy(code));
     else fallbackCopy(code);
@@ -624,7 +1025,7 @@ document.addEventListener("click", ev=>{
   }
   if(ev.target.id==="restoreb"){
     try{ const o = JSON.parse(decodeURIComponent(escape(atob($("#restore").value.trim())))); if(!o.logs) throw 0;
-      S.logs=o.logs; S.notes=o.notes||{}; S.unit=o.unit||"kg"; save(); render(); toast("Restored ✓"); }
+      S.logs=o.logs; S.notes=o.notes||{}; S.unit=o.unit||"kg"; if(o.body) S.body=o.body; save(); render(); toast("Restored ✓"); }
     catch(e){ toast("That code doesn't look right"); }
     return;
   }
